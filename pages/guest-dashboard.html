@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Dashboard - Luxury Hotels</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/"><i class="fas fa-hotel me-2"></i>Luxury Hotels</a>
+            <div class="dropdown ms-auto">
+                <button class="btn btn-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                    <i class="fas fa-user me-2"></i><span id="userName">User</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="guest-profile.html">Profile</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item cursor-pointer" onclick="window.authSystem.logout()">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="alertContainer" style="position: fixed; top: 80px; right: 20px; z-index: 1050; width: 350px;"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="guest-dashboard.html" class="active">
+                    <i class="fas fa-chart-line me-2"></i>Dashboard
+                </a></li>
+                <li><a href="#bookings">
+                    <i class="fas fa-calendar-check me-2"></i>My Bookings
+                </a></li>
+                <li><a href="#history">
+                    <i class="fas fa-history me-2"></i>Booking History
+                </a></li>
+                <li><a href="#payments">
+                    <i class="fas fa-credit-card me-2"></i>Payment History
+                </a></li>
+                <li><a href="#notifications">
+                    <i class="fas fa-bell me-2"></i>Notifications
+                </a></li>
+                <li><a href="guest-profile.html">
+                    <i class="fas fa-user-circle me-2"></i>Profile Settings
+                </a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Welcome Back, <span id="guestName">Guest</span></h1>
+                    <p class="text-muted mb-0">Manage your bookings and reservations</p>
+                </div>
+                <a href="rooms-listing.html" class="btn btn-primary-custom">
+                    <i class="fas fa-plus me-2"></i>New Booking
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">1</div>
+                    <div class="stat-label">Current Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Total Reservations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$2,499</div>
+                    <div class="stat-label">Total Spent</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">320</div>
+                    <div class="stat-label">Loyalty Points</div>
+                </div>
+            </div>
+
+            <!-- Upcoming Bookings -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header" style="background: var(--light-bg); border-bottom: 2px solid #ddd;">
+                    <h5 class="mb-0" style="color: var(--primary-color); font-weight: 600;">
+                        <i class="fas fa-calendar-alt me-2"></i>Upcoming Stays
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3" style="background: var(--light-bg); border-radius: 10px; border-left: 4px solid var(--secondary-color);">
+                                <h6 class="text-muted mb-2" style="font-size: 12px; text-transform: uppercase;">Reservation LH-2026-001234</h6>
+                                <h5 style="color: var(--primary-color); margin: 0; font-weight: 600;">Luxury Deluxe Suite</h5>
+                                <p class="text-muted mb-3">500 sq ft, King bed, City view</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="d-block"><strong>Check-in:</strong> Jun 15, 2026</small>
+                                        <small class="d-block"><strong>Check-out:</strong> Jun 18, 2026</small>
+                                        <small class="d-block"><strong>Duration:</strong> 3 nights</small>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-edit me-1"></i>Manage
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3" style="background: var(--light-bg); border-radius: 10px; border-left: 4px solid #ffc107;">
+                                <h6 class="text-muted mb-2" style="font-size: 12px; text-transform: uppercase;">Reservation LH-2026-001235</h6>
+                                <h5 style="color: var(--primary-color); margin: 0; font-weight: 600;">Royal Suite</h5>
+                                <p class="text-muted mb-3">Luxury suite with butler service</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="d-block"><strong>Check-in:</strong> Jul 02, 2026</small>
+                                        <small class="d-block"><strong>Check-out:</strong> Jul 05, 2026</small>
+                                        <small class="d-block"><strong>Duration:</strong> 3 nights</small>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-edit me-1"></i>Manage
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Bookings Table -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header" style="background: var(--light-bg); border-bottom: 2px solid #ddd;">
+                    <h5 class="mb-0" style="color: var(--primary-color); font-weight: 600;">
+                        <i class="fas fa-list me-2"></i>Recent Bookings
+                    </h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Reservation ID</th>
+                                <th>Room</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>LH-2026-001234</strong></td>
+                                <td>Luxury Deluxe Suite</td>
+                                <td>Jun 15, 2026</td>
+                                <td>Jun 18, 2026</td>
+                                <td>$897.00</td>
+                                <td><span class="badge bg-success">Confirmed</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>LH-2026-001235</strong></td>
+                                <td>Royal Suite</td>
+                                <td>Jul 02, 2026</td>
+                                <td>Jul 05, 2026</td>
+                                <td>$1,497.00</td>
+                                <td><span class="badge bg-success">Confirmed</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>LH-2026-001233</strong></td>
+                                <td>Comfort Room</td>
+                                <td>May 20, 2026</td>
+                                <td>May 22, 2026</td>
+                                <td>$298.00</td>
+                                <td><span class="badge bg-secondary">Completed</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payment History -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header" style="background: var(--light-bg); border-bottom: 2px solid #ddd;">
+                    <h5 class="mb-0" style="color: var(--primary-color); font-weight: 600;">
+                        <i class="fas fa-credit-card me-2"></i>Payment History
+                    </h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Transaction ID</th>
+                                <th>Amount</th>
+                                <th>Payment Method</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jun 10, 2026</td>
+                                <td>TXN-123456789</td>
+                                <td>$897.00</td>
+                                <td><i class="fas fa-credit-card me-2"></i>Visa ****4242</td>
+                                <td><span class="badge bg-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Jun 28, 2026</td>
+                                <td>TXN-123456790</td>
+                                <td>$1,497.00</td>
+                                <td><i class="fas fa-credit-card me-2"></i>Mastercard ****8888</td>
+                                <td><span class="badge bg-success">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        window.addEventListener('load', function() {
+            const user = window.authSystem.getUser();
+            if (user) {
+                document.getElementById('guestName').textContent = user.full_name || 'Guest';
+                document.getElementById('userName').textContent = user.full_name || 'User';
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

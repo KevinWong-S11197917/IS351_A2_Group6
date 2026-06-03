@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Luxury Hotels</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/"><i class="fas fa-hotel me-2"></i>Luxury Hotels</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rooms-listing.html">Rooms</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="alertContainer" style="position: fixed; top: 80px; right: 20px; z-index: 1050; width: 350px;"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1>Get in Touch</h1>
+            <p>We're here to help and answer any questions you might have</p>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="container my-5">
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm text-center p-4">
+                    <i class="fas fa-map-marker-alt fa-3x mb-3" style="color: var(--secondary-color);"></i>
+                    <h5 style="color: var(--primary-color); font-weight: 600;">Our Location</h5>
+                    <p class="text-muted">123 Luxury Avenue<br>San Francisco, CA 94102<br>United States</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm text-center p-4">
+                    <i class="fas fa-phone fa-3x mb-3" style="color: var(--secondary-color);"></i>
+                    <h5 style="color: var(--primary-color); font-weight: 600;">Phone</h5>
+                    <p class="text-muted">
+                        <strong>Main:</strong> +1 (555) 123-4567<br>
+                        <strong>Reservations:</strong> +1 (555) 987-6543<br>
+                        <strong>Support:</strong> +1 (555) 246-8135
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm text-center p-4">
+                    <i class="fas fa-envelope fa-3x mb-3" style="color: var(--secondary-color);"></i>
+                    <h5 style="color: var(--primary-color); font-weight: 600;">Email</h5>
+                    <p class="text-muted">
+                        <strong>General:</strong> info@luxuryhotels.com<br>
+                        <strong>Reservations:</strong> bookings@luxuryhotels.com<br>
+                        <strong>Support:</strong> support@luxuryhotels.com
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map -->
+    <section class="container my-5">
+        <div class="row g-4">
+            <!-- Contact Form -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 style="color: var(--primary-color); font-weight: 700; margin-bottom: 30px;">Send us a Message</h3>
+
+                        <form id="contactForm">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control">
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label">Subject *</label>
+                                <select class="form-control" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="reservation">Reservation Inquiry</option>
+                                    <option value="general">General Question</option>
+                                    <option value="complaint">Complaint</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="partnership">Partnership</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label">Message *</label>
+                                <textarea class="form-control" rows="5" required></textarea>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="subscribe">
+                                <label class="form-check-label" for="subscribe">
+                                    Subscribe to our newsletter
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-custom w-100" style="padding: 12px;">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map & Hours -->
+            <div class="col-lg-6">
+                <!-- Map Placeholder -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div style="height: 300px; background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <div style="text-align: center;">
+                            <i class="fas fa-map fa-3x" style="color: #999;"></i>
+                            <p class="text-muted mt-2">Map would be embedded here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Hours -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 style="color: var(--primary-color); font-weight: 600; margin-bottom: 20px;">Business Hours</h5>
+
+                        <div class="mb-3">
+                            <h6 style="font-weight: 600;">Reception</h6>
+                            <p class="text-muted mb-0"><i class="fas fa-clock me-2"></i>24/7 Available</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 style="font-weight: 600;">Breakfast Service</h6>
+                            <p class="text-muted mb-0"><i class="fas fa-clock me-2"></i>6:00 AM - 11:00 AM</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 style="font-weight: 600;">Restaurant</h6>
+                            <p class="text-muted mb-0"><i class="fas fa-clock me-2"></i>11:00 AM - 11:00 PM</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 style="font-weight: 600;">Spa & Gym</h6>
+                            <p class="text-muted mb-0"><i class="fas fa-clock me-2"></i>6:00 AM - 10:00 PM</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 style="font-weight: 600;">Room Service</h6>
+                            <p class="text-muted mb-0"><i class="fas fa-clock me-2"></i>24/7 Available</p>
+                        </div>
+
+                        <hr>
+
+                        <h5 style="color: var(--primary-color); font-weight: 600; margin-bottom: 15px; margin-top: 20px;">Follow Us</h5>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section style="background: var(--light-bg); padding: 60px 0;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <div class="divider-line"></div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    What is your cancellation policy?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We offer free cancellation up to 7 days before your check-in date. Cancellations made after this period will incur one night's charge. For more details, please contact our reservations team.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    When can I check in and check out?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Standard check-in time is 3:00 PM and check-out is 11:00 AM. Early check-in and late check-out are available subject to availability and may incur additional charges.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Is there a parking facility?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, we offer both valet and self-parking. Complimentary parking is included with most room bookings.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    Do you offer airport transfers?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Complimentary airport shuttle service is available for all our guests. Please inform us of your arrival time during booking.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    Can I modify my reservation?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, you can modify your reservation up to 7 days before check-in without additional charges. Contact our reservations team for assistance.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>About Luxury Hotels</h5>
+                    <p>Providing world-class hospitality and luxury accommodations.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="rooms-listing.html">Rooms</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope me-2"></i>info@luxuryhotels.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Luxury Hotels. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.authSystem.showAlert('Thank you for your message! We will get back to you soon.', 'success');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

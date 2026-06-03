@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Luxury Hotels</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body style="background: var(--light-bg);">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/"><i class="fas fa-hotel me-2"></i>Luxury Hotels</a>
+            <div class="dropdown ms-auto" id="userMenu">
+                <button class="btn btn-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                    <i class="fas fa-user me-2"></i><span id="userName">User</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="guest-dashboard.html">Dashboard</a></li>
+                    <li><a class="dropdown-item cursor-pointer" onclick="window.authSystem.logout()">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="alertContainer" style="position: fixed; top: 80px; right: 20px; z-index: 1050; width: 350px;"></div>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h2 style="color: var(--primary-color); font-weight: 700; margin-bottom: 30px;">
+                            <i class="fas fa-lock me-2"></i>Secure Payment
+                        </h2>
+
+                        <!-- Payment Method Selection -->
+                        <h5 style="color: var(--primary-color); font-weight: 600; margin-bottom: 20px;">Select Payment Method</h5>
+                        
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="payment-method card border-2" style="cursor: pointer; border-color: var(--secondary-color);" onclick="selectPaymentMethod(this, 'card')">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-credit-card fa-3x mb-3" style="color: var(--secondary-color);"></i>
+                                        <h6>Credit/Debit Card</h6>
+                                        <small class="text-muted">Visa, Mastercard, Amex</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="payment-method card border" style="cursor: pointer;" onclick="selectPaymentMethod(this, 'wallet')">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-wallet fa-3x mb-3" style="color: #999;"></i>
+                                        <h6>Digital Wallet</h6>
+                                        <small class="text-muted">Google Pay, Apple Pay</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Payment Form -->
+                        <form id="paymentForm" style="display: block;">
+                            <h5 style="color: var(--primary-color); font-weight: 600; margin-bottom: 20px; border-bottom: 2px solid var(--light-bg); padding-bottom: 10px;">
+                                Card Details
+                            </h5>
+
+                            <div class="mb-3">
+                                <label class="form-label">Cardholder Name *</label>
+                                <input type="text" class="form-control" placeholder="John Doe" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Card Number *</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="1234 5678 9012 3456" id="cardNumber" maxlength="19" required>
+                                    <span class="input-group-text">
+                                        <i class="fas fa-credit-card"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Expiry Date *</label>
+                                    <input type="text" class="form-control" placeholder="MM/YY" maxlength="5" id="expiryDate" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">CVV *</label>
+                                    <input type="text" class="form-control" placeholder="123" maxlength="4" id="cvv" required>
+                                </div>
+                            </div>
+
+                            <div class="form-check my-3">
+                                <input class="form-check-input" type="checkbox" id="saveCard">
+                                <label class="form-check-label" for="saveCard">
+                                    Save this card for future bookings
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-custom w-100" style="padding: 12px; font-weight: 600;">
+                                <i class="fas fa-lock me-2"></i>Complete Payment
+                            </button>
+                        </form>
+
+                        <!-- Security Badge -->
+                        <div class="alert alert-info mt-4">
+                            <i class="fas fa-shield-alt me-2"></i>
+                            <strong>Secure Transaction</strong>
+                            Your payment information is encrypted and secure. We use SSL technology and PCI-DSS compliance.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+                    <div class="card-header" style="background: linear-gradient(135deg, var(--primary-color) 0%, #2d5a3d 100%); color: white; border: none;">
+                        <h5 class="mb-0"><i class="fas fa-receipt me-2"></i>Order Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <h6 class="text-muted" style="font-size: 12px; text-transform: uppercase;">Room</h6>
+                            <p class="mb-1" style="font-weight: 600;">Luxury Deluxe Suite</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 class="text-muted" style="font-size: 12px; text-transform: uppercase;">Booking Period</h6>
+                            <p class="mb-0"><small id="summaryCheckIn">Check-in: Loading...</small></p>
+                            <p class="mb-0"><small id="summaryCheckOut">Check-out: Loading...</small></p>
+                        </div>
+
+                        <hr>
+
+                        <div style="background: var(--light-bg); padding: 15px; border-radius: 5px;">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Room Rate</span>
+                                <span>$299.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Nights</span>
+                                <span id="totalNights">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Taxes & Fees</span>
+                                <span id="taxes">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Discount</span>
+                                <span class="text-success" id="discount">-$0.00</span>
+                            </div>
+                            <hr class="my-2">
+                            <div class="d-flex justify-content-between" style="font-weight: 700; font-size: 18px;">
+                                <span>Total Amount</span>
+                                <span style="color: var(--secondary-color);" id="totalAmount">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <h6 class="text-muted" style="font-size: 12px; text-transform: uppercase; margin-bottom: 10px;">Included in your stay</h6>
+                            <ul style="list-style: none; padding: 0; font-size: 14px;">
+                                <li><i class="fas fa-check me-2" style="color: var(--success-color);"></i>Free breakfast</li>
+                                <li><i class="fas fa-check me-2" style="color: var(--success-color);"></i>Free WiFi</li>
+                                <li><i class="fas fa-check me-2" style="color: var(--success-color);"></i>Airport shuttle</li>
+                                <li><i class="fas fa-check me-2" style="color: var(--success-color);"></i>Spa access</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        // Load booking data
+        window.addEventListener('load', function() {
+            const bookingData = JSON.parse(sessionStorage.getItem('booking_data') || '{}');
+            
+            if (bookingData.checkIn) {
+                document.getElementById('summaryCheckIn').textContent = 'Check-in: ' + bookingData.checkIn;
+                document.getElementById('summaryCheckOut').textContent = 'Check-out: ' + bookingData.checkOut;
+                
+                // Calculate nights
+                const checkIn = new Date(bookingData.checkIn);
+                const checkOut = new Date(bookingData.checkOut);
+                const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+                
+                const subtotal = nights * 299;
+                const taxesAmount = subtotal * 0.1;
+                const total = subtotal + taxesAmount;
+                
+                document.getElementById('totalNights').textContent = nights;
+                document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+                document.getElementById('taxes').textContent = '$' + taxesAmount.toFixed(2);
+                document.getElementById('totalAmount').textContent = '$' + total.toFixed(2);
+            }
+        });
+
+        // Payment method selection
+        function selectPaymentMethod(element, method) {
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('border-2', 'border-warning');
+                el.classList.add('border-1');
+            });
+            element.classList.add('border-2', 'border-warning');
+            element.classList.remove('border-1');
+        }
+
+        // Format card number
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formatted = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formatted;
+        });
+
+        // Format expiry date
+        document.getElementById('expiryDate').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // Format CVV
+        document.getElementById('cvv').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // Handle payment submission
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            
+            if (cardNumber.length !== 16) {
+                window.authSystem.showAlert('Please enter a valid 16-digit card number', 'danger');
+                return;
+            }
+
+            // Simulate payment processing
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+
+            // Simulate API call
+            setTimeout(() => {
+                // Store payment status
+                sessionStorage.setItem('payment_status', 'success');
+                window.authSystem.showAlert('Payment successful!', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'booking-confirmation.html';
+                }, 1500);
+            }, 2000);
+        });
+
+        // Prevent form submission with real credit card
+        // In production, use Stripe, PayPal, or similar payment processor
+    </script>
+</body>
+</html>

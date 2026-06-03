@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Profile - Luxury Hotels</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/"><i class="fas fa-hotel me-2"></i>Luxury Hotels</a>
+            <div class="dropdown ms-auto">
+                <button class="btn btn-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                    <i class="fas fa-user me-2"></i><span id="userName">User</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="guest-dashboard.html">Dashboard</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item cursor-pointer" onclick="window.authSystem.logout()">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="alertContainer" style="position: fixed; top: 80px; right: 20px; z-index: 1050; width: 350px;"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="guest-dashboard.html">
+                    <i class="fas fa-chart-line me-2"></i>Dashboard
+                </a></li>
+                <li><a href="guest-dashboard.html">
+                    <i class="fas fa-calendar-check me-2"></i>My Bookings
+                </a></li>
+                <li><a href="guest-profile.html" class="active">
+                    <i class="fas fa-user-circle me-2"></i>Profile Settings
+                </a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Profile Settings</h1>
+                    <p class="text-muted mb-0">Manage your personal information and preferences</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Profile Information -->
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header" style="background: var(--light-bg); border-bottom: 2px solid #ddd;">
+                            <h5 class="mb-0" style="color: var(--primary-color); font-weight: 600;">
+                                <i class="fas fa-user me-2"></i>Personal Information
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="profileForm">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">First Name *</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Last Name *</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Email Address *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Phone Number *</label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Address *</label>
+                                    <input type="text" class="form-control" id="address" required>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">City *</label>
+                                        <input type="text" class="form-control" id="city" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">State/Province</label>
+                                        <input type="text" class="form-control" id="state">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Postal Code</label>
+                                        <input type="text" class="form-control" id="postal">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Country *</label>
+                                        <select class="form-control" required>
+                                            <option>United States</option>
+                                            <option>Canada</option>
+                                            <option>United Kingdom</option>
+                                            <option>Australia</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Date of Birth</label>
+                                        <input type="date" class="form-control" id="dob">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary-custom">
+                                    <i class="fas fa-save me-2"></i>Save Changes
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Change Password -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header" style="background: var(--light-bg); border-bottom: 2px solid #ddd;">
+                            <h5 class="mb-0" style="color: var(--primary-color); font-weight: 600;">
+                                <i class="fas fa-lock me-2"></i>Change Password
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="passwordForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Current Password *</label>
+                                    <input type="password" class="form-control" id="currentPassword" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">New Password *</label>
+                                    <input type="password" class="form-control" id="newPassword" required>
+                                    <small class="form-text text-muted">Must be at least 8 characters with uppercase, lowercase, numbers and special characters</small>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Confirm New Password *</label>
+                                    <input type="password" class="form-control" id="confirmNewPassword" required>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary-custom">
+                                    <i class="fas fa-refresh me-2"></i>Update Password
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Security & Privacy -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header" style="background: var(--light-bg); border-bottom: 2px solid #ddd;">
+                            <h5 class="mb-0" style="color: var(--primary-color); font-weight: 600;">
+                                <i class="fas fa-shield-alt me-2"></i>Security & Privacy
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="mb-3">
+                                <h6 style="font-weight: 600; margin-bottom: 15px;">Two-Factor Authentication</h6>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="mb-0 text-muted">Enhance your account security with 2FA</p>
+                                        <small class="text-muted">Status: Not Enabled</small>
+                                    </div>
+                                    <button class="btn btn-outline-primary btn-sm">Enable</button>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <div class="mb-3">
+                                <h6 style="font-weight: 600; margin-bottom: 15px;">Active Sessions</h6>
+                                <div class="mb-2">
+                                    <p class="mb-1" style="font-weight: 500;">This Device</p>
+                                    <small class="text-muted"><i class="fas fa-check me-1" style="color: var(--success-color);"></i>Active</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger">Sign Out All Other Sessions</button>
+                            </div>
+
+                            <hr>
+
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                                <label class="form-check-label" for="emailNotifications">
+                                    Receive email notifications for bookings and offers
+                                </label>
+                            </div>
+
+                            <div class="form-check form-switch my-2">
+                                <input class="form-check-input" type="checkbox" id="marketingEmails">
+                                <label class="form-check-label" for="marketingEmails">
+                                    Receive marketing emails and special offers
+                                </label>
+                            </div>
+
+                            <div class="form-check form-switch my-2">
+                                <input class="form-check-input" type="checkbox" id="smsNotifications">
+                                <label class="form-check-label" for="smsNotifications">
+                                    Receive SMS notifications
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Documents -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header" style="background: var(--light-bg); border-bottom: 2px solid #ddd;">
+                            <h5 class="mb-0" style="color: var(--primary-color); font-weight: 600;">
+                                <i class="fas fa-file-upload me-2"></i>Documents
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="mb-4">
+                                <h6 style="font-weight: 600; margin-bottom: 15px;">ID/Passport</h6>
+                                <div style="background: var(--light-bg); border: 2px dashed #ddd; border-radius: 5px; padding: 30px; text-align: center;">
+                                    <i class="fas fa-cloud-upload-alt fa-3x mb-3" style="color: #999;"></i>
+                                    <p class="text-muted">Drag and drop your ID/Passport or click to browse</p>
+                                    <input type="file" class="d-none" id="idUpload" accept="image/*,.pdf">
+                                    <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('idUpload').click()">
+                                        <i class="fas fa-folder-open me-2"></i>Choose File
+                                    </button>
+                                </div>
+                                <small class="form-text text-muted d-block mt-2">Upload a clear photo of your ID or passport (JPG, PNG, PDF)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Information -->
+                <div class="col-lg-4">
+                    <!-- Profile Picture -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4 text-center">
+                            <div style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--primary-color) 0%, #2d5a3d 100%); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-user fa-3x" style="color: white;"></i>
+                            </div>
+                            <h5 id="profileName" style="color: var(--primary-color); font-weight: 600;">Guest Name</h5>
+                            <p class="text-muted mb-3" id="profileEmail">guest@email.com</p>
+                            <button class="btn btn-outline-primary w-100">
+                                <i class="fas fa-camera me-2"></i>Change Avatar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Member Status -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h5 style="color: var(--primary-color); font-weight: 600; margin-bottom: 20px;">Member Status</h5>
+                            <div class="mb-3">
+                                <p class="mb-1"><strong>Tier:</strong> <span class="badge bg-info">Gold Member</span></p>
+                                <small class="text-muted">Premium benefits and exclusive offers</small>
+                            </div>
+                            <div class="mb-3">
+                                <p class="mb-1"><strong>Loyalty Points:</strong> <strong style="color: var(--secondary-color);">320</strong></p>
+                                <small class="text-muted">Earn points on every booking</small>
+                            </div>
+                            <div class="mb-3">
+                                <p class="mb-1"><strong>Member Since:</strong> January 2024</p>
+                            </div>
+                            <button class="btn btn-outline-primary w-100" style="border-color: var(--secondary-color); color: var(--secondary-color);">
+                                <i class="fas fa-gift me-2"></i>View Rewards
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Account Actions -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h5 style="color: var(--primary-color); font-weight: 600; margin-bottom: 15px;">Account Actions</h5>
+                            <button class="btn btn-outline-secondary w-100 mb-2">
+                                <i class="fas fa-download me-2"></i>Download Data
+                            </button>
+                            <button class="btn btn-outline-danger w-100">
+                                <i class="fas fa-trash me-2"></i>Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        window.addEventListener('load', function() {
+            const user = window.authSystem.getUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.full_name || 'User';
+                document.getElementById('profileName').textContent = user.full_name || 'Guest Name';
+                document.getElementById('profileEmail').textContent = user.email || 'guest@email.com';
+                document.getElementById('email').value = user.email || '';
+                document.getElementById('firstName').value = (user.full_name || '').split(' ')[0] || '';
+                document.getElementById('lastName').value = (user.full_name || '').split(' ').slice(1).join(' ') || '';
+                document.getElementById('phone').value = user.phone || '';
+                document.getElementById('address').value = user.address || '';
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.authSystem.showAlert('Profile updated successfully!', 'success');
+        });
+
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmNewPassword').value;
+
+            if (newPassword !== confirmPassword) {
+                window.authSystem.showAlert('Passwords do not match', 'danger');
+                return;
+            }
+
+            window.authSystem.showAlert('Password changed successfully!', 'success');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

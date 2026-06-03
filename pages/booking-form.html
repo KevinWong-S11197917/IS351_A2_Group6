@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Form - Luxury Hotels</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/"><i class="fas fa-hotel me-2"></i>Luxury Hotels</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rooms-listing.html">Rooms</a></li>
+                </ul>
+                <div class="auth-buttons ms-3" id="loginButtons">
+                    <a href="login.html" class="btn btn-login">Login</a>
+                    <a href="register.html" class="btn btn-register">Register</a>
+                </div>
+                <div class="dropdown" id="userMenu" style="display:none;">
+                    <button class="btn btn-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-2"></i><span id="userName">User</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="guest-dashboard.html">Dashboard</a></li>
+                        <li><a class="dropdown-item cursor-pointer" onclick="window.authSystem.logout()">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="alertContainer" style="position: fixed; top: 80px; right: 20px; z-index: 1050; width: 350px;"></div>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 style="color: var(--primary-color); font-weight: 700; margin-bottom: 30px;">
+                            <i class="fas fa-clipboard-list me-2"></i>Booking Details
+                        </h2>
+
+                        <form id="bookingForm">
+                            <!-- Guest Information -->
+                            <h5 style="color: var(--primary-color); font-weight: 600; margin-bottom: 20px; border-bottom: 2px solid var(--light-bg); padding-bottom: 10px;">
+                                <i class="fas fa-user me-2"></i>Guest Information
+                            </h5>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Last Name *</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="guestEmail" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="guestPhone" required>
+                                </div>
+                            </div>
+
+                            <!-- Booking Details -->
+                            <h5 style="color: var(--primary-color); font-weight: 600; margin-bottom: 20px; margin-top: 30px; border-bottom: 2px solid var(--light-bg); padding-bottom: 10px;">
+                                <i class="fas fa-calendar-alt me-2"></i>Booking Details
+                            </h5>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Check-in Date *</label>
+                                    <input type="date" class="form-control" id="checkInDate" required onchange="calculateDays()">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Check-out Date *</label>
+                                    <input type="date" class="form-control" id="checkOutDate" required onchange="calculateDays()">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Number of Guests *</label>
+                                    <select class="form-control" id="numberOfGuests" required>
+                                        <option value="">Select number of guests</option>
+                                        <option value="1">1 Guest</option>
+                                        <option value="2" selected>2 Guests</option>
+                                        <option value="3">3 Guests</option>
+                                        <option value="4">4+ Guests</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Number of Rooms *</label>
+                                    <select class="form-control" id="numberOfRooms" required>
+                                        <option value="">Select number of rooms</option>
+                                        <option value="1" selected>1 Room</option>
+                                        <option value="2">2 Rooms</option>
+                                        <option value="3">3 Rooms</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Special Requests -->
+                            <h5 style="color: var(--primary-color); font-weight: 600; margin-bottom: 20px; margin-top: 30px; border-bottom: 2px solid var(--light-bg); padding-bottom: 10px;">
+                                <i class="fas fa-comment me-2"></i>Special Requests
+                            </h5>
+
+                            <div class="mb-3">
+                                <label class="form-label">Any special requests or preferences?</label>
+                                <textarea class="form-control" id="specialRequests" rows="4" placeholder="E.g., High floor, City view, Late check-in..."></textarea>
+                            </div>
+
+                            <!-- Terms & Conditions -->
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms">
+                                    I agree to the <a href="#" style="color: var(--secondary-color);">Booking Terms & Conditions</a> and <a href="#" style="color: var(--secondary-color);">Cancellation Policy</a>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-custom" style="width: 100%; padding: 12px; font-weight: 600;">
+                                <i class="fas fa-credit-card me-2"></i>Proceed to Payment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Summary -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+                    <div class="card-header" style="background: linear-gradient(135deg, var(--primary-color) 0%, #2d5a3d 100%); color: white; border: none;">
+                        <h5 class="mb-0"><i class="fas fa-receipt me-2"></i>Booking Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <h6 class="text-muted" style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Room</h6>
+                            <p class="mb-1" style="font-weight: 600;">Luxury Deluxe Suite</p>
+                            <small class="text-muted">500 sq ft suite with city view</small>
+                        </div>
+
+                        <hr>
+
+                        <div class="mb-3">
+                            <h6 class="text-muted" style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Dates</h6>
+                            <p class="mb-0"><i class="fas fa-calendar me-2"></i><span id="summaryCheckIn">Select dates</span></p>
+                            <p class="mb-1"><i class="fas fa-calendar me-2"></i><span id="summaryCheckOut">Select dates</span></p>
+                            <small class="text-muted"><span id="summaryNights">0</span> nights</small>
+                        </div>
+
+                        <hr>
+
+                        <div style="background: var(--light-bg); padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Price per night</span>
+                                <span style="font-weight: 600;">$299.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Nights</span>
+                                <span style="font-weight: 600;" id="totalNights">0</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <span style="font-weight: 600;" id="subtotal">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Taxes & fees</span>
+                                <span style="font-weight: 600;" id="taxesTotal">$0.00</span>
+                            </div>
+                            <hr class="my-2">
+                            <div class="d-flex justify-content-between" style="font-weight: 700; font-size: 18px;">
+                                <span>Total</span>
+                                <span style="color: var(--secondary-color);" id="grandTotal">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info small">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Free Cancellation</strong> up to 7 days before check-in
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        // Set minimum dates
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkInDate').setAttribute('min', today);
+        document.getElementById('checkOutDate').setAttribute('min', today);
+
+        // Calculate days
+        function calculateDays() {
+            const checkIn = document.getElementById('checkInDate').value;
+            const checkOut = document.getElementById('checkOutDate').value;
+            
+            if (checkIn && checkOut) {
+                const ci = new Date(checkIn);
+                const co = new Date(checkOut);
+                const nights = Math.ceil((co - ci) / (1000 * 60 * 60 * 24));
+                
+                if (nights > 0) {
+                    const subtotal = nights * 299;
+                    const taxes = subtotal * 0.1;
+                    const total = subtotal + taxes;
+                    
+                    document.getElementById('summaryCheckIn').textContent = checkIn;
+                    document.getElementById('summaryCheckOut').textContent = checkOut;
+                    document.getElementById('summaryNights').textContent = nights;
+                    document.getElementById('totalNights').textContent = nights;
+                    document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+                    document.getElementById('taxesTotal').textContent = '$' + taxes.toFixed(2);
+                    document.getElementById('grandTotal').textContent = '$' + total.toFixed(2);
+                }
+            }
+        }
+
+        // Form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!window.authSystem.isAuthenticated()) {
+                window.authSystem.showAlert('Please login to continue booking', 'warning');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+                return;
+            }
+
+            const checkIn = document.getElementById('checkInDate').value;
+            const checkOut = document.getElementById('checkOutDate').value;
+            const total = document.getElementById('grandTotal').textContent;
+
+            const bookingData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('guestEmail').value,
+                phone: document.getElementById('guestPhone').value,
+                checkIn,
+                checkOut,
+                guests: document.getElementById('numberOfGuests').value,
+                rooms: document.getElementById('numberOfRooms').value,
+                specialRequests: document.getElementById('specialRequests').value,
+                total: total.replace('$', '')
+            };
+
+            // Store booking data in session
+            sessionStorage.setItem('booking_data', JSON.stringify(bookingData));
+            
+            // Redirect to payment
+            window.location.href = 'payment.html';
+        });
+    </script>
+</body>
+</html>

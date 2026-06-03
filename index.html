@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Hotels - Premium Hotel Booking Experience</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-hotel me-2"></i>Luxury Hotels
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#featured">Featured Rooms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/rooms-listing.html">All Rooms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/contact.html">Contact</a>
+                    </li>
+                </ul>
+                
+                <!-- Auth Buttons -->
+                <div class="auth-buttons ms-3" id="loginButtons">
+                    <a href="pages/login.html" class="btn btn-login">Login</a>
+                    <a href="pages/register.html" class="btn btn-register">Register</a>
+                </div>
+
+                <!-- User Menu (shown after login) -->
+                <div class="dropdown" id="userMenu" style="display:none;">
+                    <button class="btn btn-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-2"></i><span id="userName">User</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="pages/guest-dashboard.html"><i class="fas fa-chart-line me-2"></i>Dashboard</a></li>
+                        <li><a class="dropdown-item" href="pages/guest-profile.html"><i class="fas fa-user-circle me-2"></i>Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item cursor-pointer" onclick="window.authSystem.logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Alert Container -->
+    <div id="alertContainer" style="position: fixed; top: 80px; right: 20px; z-index: 1050; width: 350px;"></div>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1>Welcome to Luxury Hotels</h1>
+            <p>Experience world-class comfort and hospitality</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="container">
+        <div class="search-section">
+            <form id="searchForm">
+                <div class="row">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label for="checkInDate">Check-in Date</label>
+                            <input type="date" class="form-control" id="checkInDate" required>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label for="checkOutDate">Check-out Date</label>
+                            <input type="date" class="form-control" id="checkOutDate" required>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label for="guests">Guests</label>
+                            <select class="form-control" id="guests">
+                                <option value="1">1 Guest</option>
+                                <option value="2" selected>2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4+ Guests</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label for="roomType">Room Type</label>
+                            <select class="form-control" id="roomType">
+                                <option value="">All Types</option>
+                                <option value="single">Single</option>
+                                <option value="double">Double</option>
+                                <option value="suite">Suite</option>
+                                <option value="deluxe">Deluxe</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-search mt-3">Search Rooms</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="container my-5">
+        <div class="section-title">
+            <h2>Our Services</h2>
+            <div class="divider-line"></div>
+            <p>Experience premium hospitality at its finest</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <i class="fas fa-wifi fa-3x text-primary mb-3"></i>
+                    <h5>Free WiFi</h5>
+                    <p>High-speed internet throughout the hotel</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <i class="fas fa-utensils fa-3x text-primary mb-3"></i>
+                    <h5>Fine Dining</h5>
+                    <p>International cuisine and gourmet restaurant</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <i class="fas fa-dumbbell fa-3x text-primary mb-3"></i>
+                    <h5>Fitness Center</h5>
+                    <p>State-of-the-art gym and spa facilities</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-3">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <i class="fas fa-swimming-pool fa-3x text-primary mb-3"></i>
+                    <h5>Swimming Pool</h5>
+                    <p>Olympic-size outdoor and indoor pools</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <i class="fas fa-concierge-bell fa-3x text-primary mb-3"></i>
+                    <h5>Concierge Service</h5>
+                    <p>24/7 guest assistance and support</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <i class="fas fa-car fa-3x text-primary mb-3"></i>
+                    <h5>Parking</h5>
+                    <p>Complimentary valet and self-parking</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Rooms Section -->
+    <section class="container my-5" id="featured">
+        <div class="section-title">
+            <h2>Featured Rooms</h2>
+            <div class="divider-line"></div>
+            <p>Discover our most popular room selections</p>
+        </div>
+
+        <div class="row g-4" id="featuredRooms">
+            <!-- Rooms will be loaded here via JavaScript -->
+            <div class="col-md-4">
+                <div class="room-card">
+                    <div class="room-image" style="background-image: url('images/HOTEL NIKKO SAN FRANCISCO - Updated 2026 Prices & Reviews (CA).jpg');">
+                        <span class="room-badge">Featured</span>
+                    </div>
+                    <div class="room-content">
+                        <img src="images/HOTEL NIKKO SAN FRANCISCO - Updated 2026 Prices & Reviews (CA).jpg" alt="Luxury Deluxe Suite" class="img-fluid rounded mb-3">
+                        <span class="room-type">Deluxe Room</span>
+                        <h3>Luxury Deluxe Suite</h3>
+                        <p class="room-desc text-muted">Spacious suite with panoramic city views, a king-size bed, luxurious bath and private sitting area—perfect for relaxing after a day in the city.</p>
+                        <div class="room-amenities">
+                            <span class="amenity-tag"><i class="fas fa-bed me-1"></i>King Bed</span>
+                            <span class="amenity-tag"><i class="fas fa-tv me-1"></i>Smart TV</span>
+                            <span class="amenity-tag"><i class="fas fa-bath me-1"></i>Jacuzzi</span>
+                        </div>
+                        <div class="room-price">
+                            <span class="price-tag">$299</span>
+                            <span class="period">/night</span>
+                        </div>
+                        <button class="btn-book-room" onclick="window.location.href='booking-form.html?roomId=1'">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="room-card">
+                    <div class="room-image" style="background-image: url('images/Hotel Nikko San Francisco — Hotel Review _ Condé Nast Traveler (1).jpg');">
+                        <span class="room-badge">Featured</span>
+                    </div>
+                    <div class="room-content">
+                        <img src="images/Hotel Nikko San Francisco — Hotel Review _ Condé Nast Traveler (1).jpg" alt="Royal Suite" class="img-fluid rounded mb-3">
+                        <span class="room-type">Premium Suite</span>
+                        <h3>Royal Suite</h3>
+                        <p class="room-desc text-muted">Our Royal Suite offers a luxurious retreat with a private lounge, dedicated butler service, exclusive spa access and sweeping skyline views.</p>
+                        <div class="room-amenities">
+                            <span class="amenity-tag"><i class="fas fa-bed me-1"></i>Double Bed</span>
+                            <span class="amenity-tag"><i class="fas fa-hot-tub me-1"></i>Spa</span>
+                            <span class="amenity-tag"><i class="fas fa-concierge-bell me-1"></i>Butler</span>
+                        </div>
+                        <div class="room-price">
+                            <span class="price-tag">$499</span>
+                            <span class="period">/night</span>
+                        </div>
+                        <button class="btn-book-room" onclick="window.location.href='booking-form.html?roomId=2'">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="room-card">
+                    <div class="room-image" style="background-image: url('images/Hotel Nikko San Francisco — Hotel Review _ Condé Nast Traveler.jpg');">
+                        <span class="room-badge">Popular</span>
+                    </div>
+                    <div class="room-content">
+                        <img src="images/Hotel Nikko San Francisco — Hotel Review _ Condé Nast Traveler.jpg" alt="Comfort Room" class="img-fluid rounded mb-3">
+                        <span class="room-type">Standard Room</span>
+                        <h3>Comfort Room</h3>
+                        <p class="room-desc text-muted">A cozy and modern room offering practical comforts, complimentary WiFi, climate control and thoughtful touches for a restful stay.</p>
+                        <div class="room-amenities">
+                            <span class="amenity-tag"><i class="fas fa-bed me-1"></i>Twin Beds</span>
+                            <span class="amenity-tag"><i class="fas fa-wifi me-1"></i>WiFi</span>
+                            <span class="amenity-tag"><i class="fas fa-air-freshener me-1"></i>A/C</span>
+                        </div>
+                        <div class="room-price">
+                            <span class="price-tag">$149</span>
+                            <span class="period">/night</span>
+                        </div>
+                        <button class="btn-book-room" onclick="window.location.href='booking-form.html?roomId=3'">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="pages/rooms-listing.html" class="btn btn-primary" style="background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 100%); color: white; padding: 12px 40px;">View All Rooms</a>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-title text-white mb-5">
+                <h2 style="color: white;">Guest Testimonials</h2>
+                <div class="divider-line"></div>
+                <p>What our guests say about us</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="star-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-text">
+                            "Exceptional service and luxurious accommodations. This hotel exceeded all my expectations!"
+                        </div>
+                        <div class="testimonial-author">- Sarah Johnson</div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="star-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-text">
+                            "Perfect location, amazing food, and the staff was incredibly helpful. Can't wait to return!"
+                        </div>
+                        <div class="testimonial-author">- Michael Chen</div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="star-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="testimonial-text">
+                            "Beautiful rooms with modern amenities. The spa facilities were world-class. Highly recommend!"
+                        </div>
+                        <div class="testimonial-author">- Emma Roberts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>About Luxury Hotels</h5>
+                    <p>Providing world-class hospitality and luxury accommodations for over 20 years.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="rooms-listing.html">Rooms</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <p>
+                        <i class="fas fa-map-marker-alt me-2"></i>
+                        123 Luxury Avenue, Holland St, Suva 
+                    </p>
+                    <p>
+                        <i class="fas fa-phone me-2"></i>
+                        +1 (555) 123-4567
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope me-2"></i>
+                        info@luxuryhotels.com
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Luxury Hotels. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Google Sign-In SDK -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- Custom Auth JS -->
+    <script src="js/auth.js"></script>
+    <script>
+        // Subtle parallax effect for hero banner
+        (function(){
+            const hero = document.querySelector('.hero-banner');
+            if (!hero) return;
+            let ticking = false;
+            function onScroll() {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const sc = window.scrollY;
+                        // subtle movement (less than scroll speed)
+                        hero.style.backgroundPosition = `center ${sc * 0.35}px`;
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            // initialize
+            hero.style.backgroundPosition = 'center 0px';
+        })();
+    </script>
+    <script>
+        // Set minimum check-in date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkInDate').setAttribute('min', today);
+        document.getElementById('checkOutDate').setAttribute('min', today);
+
+        // Handle search form submission
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const checkIn = document.getElementById('checkInDate').value;
+            const checkOut = document.getElementById('checkOutDate').value;
+            const guests = document.getElementById('guests').value;
+            const roomType = document.getElementById('roomType').value;
+
+            // Redirect to booking page with parameters
+            window.location.href = `booking-search.html?checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}&roomType=${roomType}`;
+        });
+    </script>
+</body>
+</html>

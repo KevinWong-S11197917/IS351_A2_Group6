@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Rooms - Luxury Hotels</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-hotel me-2"></i>Luxury Hotels
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="rooms-listing.html">All Rooms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="auth-buttons ms-3" id="loginButtons">
+                    <a href="login.html" class="btn btn-login">Login</a>
+                    <a href="register.html" class="btn btn-register">Register</a>
+                </div>
+
+                <div class="dropdown" id="userMenu" style="display:none;">
+                    <button class="btn btn-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-2"></i><span id="userName">User</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="guest-dashboard.html"><i class="fas fa-chart-line me-2"></i>Dashboard</a></li>
+                        <li><a class="dropdown-item" href="guest-profile.html"><i class="fas fa-user-circle me-2"></i>Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item cursor-pointer" onclick="window.authSystem.logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="alertContainer" style="position: fixed; top: 80px; right: 20px; z-index: 1050; width: 350px;"></div>
+
+    <!-- Main Container -->
+    <div class="container my-5">
+        <div class="row">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title" style="color: var(--primary-color); font-weight: 700;">Filters</h5>
+                        
+                        <div class="filter-group mb-4">
+                            <label style="font-weight: 600; color: var(--primary-color);">Room Type</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="roomTypeSingle" value="single">
+                                <label class="form-check-label" for="roomTypeSingle">Single Room</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="roomTypeDouble" value="double">
+                                <label class="form-check-label" for="roomTypeDouble">Double Room</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="roomTypeSuite" value="suite">
+                                <label class="form-check-label" for="roomTypeSuite">Suite</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="roomTypeDeluxe" value="deluxe">
+                                <label class="form-check-label" for="roomTypeDeluxe">Deluxe</label>
+                            </div>
+                        </div>
+
+                        <div class="filter-group mb-4">
+                            <label style="font-weight: 600; color: var(--primary-color);">Price Range</label>
+                            <input type="range" class="form-range" id="priceRange" min="0" max="1000" value="1000">
+                            <small class="text-muted">$0 - $<span id="priceValue">1000</span></small>
+                        </div>
+
+                        <div class="filter-group mb-4">
+                            <label style="font-weight: 600; color: var(--primary-color);">Amenities</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="amenityWiFi" value="wifi">
+                                <label class="form-check-label" for="amenityWiFi">WiFi</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="amenityPool" value="pool">
+                                <label class="form-check-label" for="amenityPool">Pool Access</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="amenityGym" value="gym">
+                                <label class="form-check-label" for="amenityGym">Gym</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="amenitySpa" value="spa">
+                                <label class="form-check-label" for="amenitySpa">Spa</label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary-custom w-100 mb-2">Apply Filters</button>
+                        <button class="btn btn-outline-secondary w-100">Clear All</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rooms Grid -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 style="color: var(--primary-color); font-weight: 700;">Our Rooms</h2>
+                    <div>
+                        <label>Sort by:</label>
+                        <select class="form-select form-select-sm" style="width: auto; display: inline-block;">
+                            <option>Popularity</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Newest</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row g-4" id="roomsContainer">
+                    <!-- Room Cards will be loaded here -->
+                    
+                    <!-- Sample Room Card -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="room-card">
+                            <div class="room-image" style="background-image: url('../images/HOTEL NIKKO SAN FRANCISCO - Updated 2026 Prices & Reviews (CA).jpg');">
+                                <span class="room-badge">Featured</span>
+                            </div>
+                            <div class="room-content">
+                                <span class="room-type">Standard Room</span>
+                                <h3>Comfort Room</h3>
+                                <p style="margin: 10px 0; color: #666; font-size: 14px;">Cozy room with modern amenities</p>
+                                <div class="room-amenities">
+                                    <span class="amenity-tag"><i class="fas fa-bed me-1"></i>Twin Beds</span>
+                                    <span class="amenity-tag"><i class="fas fa-wifi me-1"></i>WiFi</span>
+                                </div>
+                                <div class="room-price">
+                                    <span class="price-tag">$149</span>
+                                    <span class="period">/night</span>
+                                </div>
+                                <button class="btn-book-room" onclick="window.location.href='room-details.html?roomId=1'">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="room-card">
+                            <div class="room-image" style="background-image: url('../images/Hotel Nikko San Francisco — Hotel Review _ Condé Nast Traveler (1).jpg');">
+                                <span class="room-badge">Popular</span>
+                            </div>
+                            <div class="room-content">
+                                <span class="room-type">Double Room</span>
+                                <h3>Deluxe Room</h3>
+                                <p style="margin: 10px 0; color: #666; font-size: 14px;">Spacious room with king bed</p>
+                                <div class="room-amenities">
+                                    <span class="amenity-tag"><i class="fas fa-bed me-1"></i>King Bed</span>
+                                    <span class="amenity-tag"><i class="fas fa-bath me-1"></i>Jacuzzi</span>
+                                </div>
+                                <div class="room-price">
+                                    <span class="price-tag">$299</span>
+                                    <span class="period">/night</span>
+                                </div>
+                                <button class="btn-book-room" onclick="window.location.href='room-details.html?roomId=2'">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="room-card">
+                            <div class="room-image" style="background-image: url('../images/Hotel Nikko San Francisco — Hotel Review _ Condé Nast Traveler.jpg');">
+                                <span class="room-badge">Luxury</span>
+                            </div>
+                            <div class="room-content">
+                                <span class="room-type">Premium Suite</span>
+                                <h3>Royal Suite</h3>
+                                <p style="margin: 10px 0; color: #666; font-size: 14px;">Ultimate luxury experience</p>
+                                <div class="room-amenities">
+                                    <span class="amenity-tag"><i class="fas fa-concierge-bell me-1"></i>Butler</span>
+                                    <span class="amenity-tag"><i class="fas fa-hot-tub me-1"></i>Spa</span>
+                                </div>
+                                <div class="room-price">
+                                    <span class="price-tag">$499</span>
+                                    <span class="period">/night</span>
+                                </div>
+                                <button class="btn-book-room" onclick="window.location.href='room-details.html?roomId=3'">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="room-card">
+                            <div class="room-image" style="background-image: url('../images/Making Luxury Permanent_ The Growing Trend of___.jpg');">
+                                <span class="room-badge">New</span>
+                            </div>
+                            <div class="room-content">
+                                <span class="room-type">Studio</span>
+                                <h3>Studio Room</h3>
+                                <p style="margin: 10px 0; color: #666; font-size: 14px;">Compact and affordable</p>
+                                <div class="room-amenities">
+                                    <span class="amenity-tag"><i class="fas fa-bed me-1"></i>Single Bed</span>
+                                    <span class="amenity-tag"><i class="fas fa-wifi me-1"></i>WiFi</span>
+                                </div>
+                                <div class="room-price">
+                                    <span class="price-tag">$99</span>
+                                    <span class="period">/night</span>
+                                </div>
+                                <button class="btn-book-room" onclick="window.location.href='room-details.html?roomId=4'">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <nav class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>About Luxury Hotels</h5>
+                    <p>Providing world-class hospitality and luxury accommodations.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope me-2"></i>info@luxuryhotels.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Luxury Hotels. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        // Update price range display
+        document.getElementById('priceRange').addEventListener('input', function(e) {
+            document.getElementById('priceValue').textContent = e.target.value;
+        });
+    </script>
+</body>
+</html>
